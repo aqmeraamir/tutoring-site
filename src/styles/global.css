@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Two small self-hosted fonts (≈28 KB together), subset to Latin.
+   Serif for headings: reads like a textbook, not a SaaS template.
+   Handwriting only for red-pen examiner marks. Body text stays system sans. */
+@font-face {
+  font-family: "Source Serif";
+  src: url("/fonts/source-serif-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("/fonts/caveat-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Serif", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+
+  /* Exam-paper palette: warm paper, ink, and an examiner's red pen.
+     Green is reserved for WhatsApp actions only. No purple, no gradients. */
+  --color-paper: #fbfaf6;
+  --color-sheet: #ffffff;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;     /* 7.3:1 on paper */
+  --color-line: #e4dfd5;
+  --color-rule: #cfd8e3;      /* faint blue ruled-paper lines */
+  --color-pen: #b91c1c;       /* red pen, 6.4:1 on white; marks only */
+  --color-action: #15803d;    /* white text on this = 5.0:1 */
+  --color-action-dark: #166534;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Room for the sticky mobile WhatsApp bar so it never hides content. */
+body { padding-bottom: 5.5rem; }
+@media (min-width: 768px) { body { padding-bottom: 0; } }
+
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(45deg); }
+
+/* Ruled answer-booklet lines for the worked-answer card. */
+.ruled {
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 2.45rem, var(--color-rule) 2.45rem, var(--color-rule) 2.5rem);
+}
+
+/* Maths: a real italic serif for variables (system Georgia / Times), upright numbers. */
+.math { font-family: Georgia, "Times New Roman", "Noto Serif", serif; }
+.math i { font-style: italic; }

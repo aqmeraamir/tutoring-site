@@ -1,0 +1,18 @@
+---
+// Real photo if one is set in site.ts. With no photo, nothing renders:
+// a placeholder monogram or a stock photo looks templated and erodes trust.
+import { site } from '../data/site';
+interface Props { class?: string }
+const { class: cls = 'h-40 w-40' } = Astro.props;
+---
+{site.photo && (
+  <img
+    src={site.photo}
+    alt="Aqmer, Maths and Physics tutor"
+    width="320"
+    height="320"
+    loading="lazy"
+    decoding="async"
+    class={`${cls} shrink-0 rounded-sm object-cover`}
+  />
+)}

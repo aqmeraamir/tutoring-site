@@ -1,0 +1,21 @@
+---
+// Required by § 5 DDG (Digitale-Dienste-Gesetz) because the business is run
+// from Germany. Fill in the TODO fields in src/data/site.ts before going live.
+import LegalPage from '../components/LegalPage.astro';
+import { legal } from '../data/site';
+---
+<LegalPage title="Impressum">
+  <p class="text-sm">Angaben gemäß § 5 DDG / Legal notice</p>
+  <p class="text-ink">
+    {legal.fullName}<br />
+    Private tutoring (Nachhilfe), freelance<br />
+    {legal.addressLines.map((l) => (<>{l}<br /></>))}
+  </p>
+  <p>
+    Phone: {legal.phone}<br />
+    Email: <a href={`mailto:${legal.email}`}>{legal.email}</a>
+  </p>
+  <p class="text-sm">
+    Responsible for content: {legal.fullName}, address as above.
+  </p>
+</LegalPage>

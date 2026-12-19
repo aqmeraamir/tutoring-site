@@ -1,0 +1,42 @@
+---
+// A worked answer marked in red pen, the way an examiner marks it.
+// It shows the whole offer in one picture: the student understood the
+// method, still dropped a mark, and I teach them to stop dropping it.
+// The question is original (no copied exam papers).
+const Tick = '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5l5 5L20 6"/></svg>';
+const Cross = '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const rows = [
+  { work: '(2<i>x</i> − 1)(<i>x</i> − 3) = 0', ok: true, mark: 'M1' },
+  { work: '<i>x</i> = ½', ok: true, mark: 'A1' },
+  { work: '<i>x</i> = <span class="relative ml-1 inline-block">−3<span class="absolute -inset-x-1.5 -inset-y-0.5 rounded-[50%] border-2 border-pen" aria-hidden="true"></span></span>', ok: false, mark: 'A0', note: 'sign!' },
+];
+---
+<figure class="mx-auto w-full max-w-md">
+  <div class="rounded-sm border border-line bg-sheet">
+    <div class="flex items-baseline justify-between border-b border-line px-5 py-3 font-serif">
+      <span class="font-semibold">GCSE Maths, Question 4</span>
+      <span class="text-sm text-muted">(3 marks)</span>
+    </div>
+    <p class="px-5 pt-4 text-[1.05rem]">Solve <span class="math">2<i>x</i>² − 7<i>x</i> + 3 = 0</span></p>
+    <ol class="ruled math mt-2 px-5 pb-3 text-xl leading-[2.5rem]" aria-label="Student's working with examiner marks">
+      {rows.map((r) => (
+        <li class="grid grid-cols-[1fr_auto] items-center gap-3">
+          <span set:html={r.work} />
+          <span class="flex items-center gap-1 font-hand text-2xl leading-none text-pen">
+            {r.note && <span class="mr-2 text-xl">{r.note}</span>}
+            <Fragment set:html={r.ok ? Tick : Cross} />
+            <span>{r.mark}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+    <div class="flex items-center justify-end gap-3 border-t border-line px-5 py-3">
+      <span class="text-sm text-muted">Total</span>
+      <span class="grid h-12 w-14 place-items-center rounded-[50%] border-2 border-pen font-hand text-2xl leading-none text-pen">2/3</span>
+    </div>
+  </div>
+  <figcaption class="mt-3 text-sm leading-relaxed text-muted">
+    Right method, one mark lost to a sign slip. In lessons, answers are marked like this against the real mark scheme,
+    so students see exactly where marks go.
+  </figcaption>
+</figure>
