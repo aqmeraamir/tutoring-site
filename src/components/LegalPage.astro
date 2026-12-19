@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<Base title={`${title} – Aqmer, Maths & Physics Tutor`} noindex>
+  <main class="mx-auto max-w-2xl px-5 py-10">
+    <a href="/" class="text-sm font-semibold text-ink underline">← Back to home</a>
+    <h1 class="mt-6 font-serif text-3xl font-semibold">{title}</h1>
+    <div class="mt-6 space-y-4 leading-relaxed text-muted [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-ink [&_a]:underline">
+      <slot />
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,45 @@
+---
+// Plain-English privacy notice for a static site with no cookies or analytics.
+// It is a starting point, not legal advice: check it with a GDPR generator
+// (e.g. e-recht24.de or datenschutz-generator.de) before going live.
+import LegalPage from '../components/LegalPage.astro';
+import { legal } from '../data/site';
+---
+<LegalPage title="Privacy notice">
+  <h2>Who is responsible</h2>
+  <p>{legal.fullName}, {legal.addressLines.join(', ')}. Email: <a href={`mailto:${legal.email}`}>{legal.email}</a>.</p>
+
+  <h2>This website</h2>
+  <p>
+    This site uses no cookies, no analytics and no tracking. It is hosted by Vercel Inc. (USA).
+    When you open a page, Vercel's servers process technical data such as your IP address and browser type
+    to deliver the page and keep it secure (Art. 6(1)(f) GDPR). See Vercel's own privacy policy for details.
+  </p>
+  <p>
+    If you arrive through a link with a <code>?src=</code> tag (for example from a community group),
+    that tag is kept in your browser for this visit only and added to the WhatsApp message you choose to send,
+    so I know where you heard about me. It is never stored on a server.
+  </p>
+
+  <h2>WhatsApp and email</h2>
+  <p>
+    The WhatsApp buttons open WhatsApp, a service of WhatsApp Ireland Ltd (Meta). If you send me a message,
+    WhatsApp processes it under its own privacy policy. I use your messages and number only to answer your
+    enquiry and, if you book, to arrange lessons (Art. 6(1)(b) GDPR). The same applies to email.
+  </p>
+
+  <h2>Students' information</h2>
+  <p>
+    If your child has lessons, I keep only what teaching needs: first name, year group, exam board, lesson notes,
+    past-paper scores and payment records. Progress tracking happens only with a parent's consent.
+    Learning records are deleted 12 months after lessons stop. Invoices are kept as long as tax law requires.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    You can ask to see, correct or delete your data, restrict or object to its use, or take a copy of it.
+    Email <a href={`mailto:${legal.email}`}>{legal.email}</a>. You can also complain to a data protection
+    authority, for example the Landesbeauftragter für den Datenschutz Baden-Württemberg.
+  </p>
+  <p class="text-sm">Last updated: December 2026.</p>
+</LegalPage>

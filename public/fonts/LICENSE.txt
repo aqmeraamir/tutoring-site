@@ -1,0 +1,7 @@
+Fonts in this folder are subsets (Latin only) of:
+
+- Source Serif 4, weight 600. Copyright 2014-2023 Adobe. SIL Open Font License 1.1.
+- Caveat, weight 600. Copyright 2014 The Caveat Project Authors. SIL Open Font License 1.1.
+
+Full licence: https://openfontlicense.org
+Subset with: pyftsubset (fonttools). See README for the exact command.

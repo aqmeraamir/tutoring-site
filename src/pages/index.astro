@@ -1,0 +1,484 @@
+---
+// One page, one goal: get a parent to send a WhatsApp message.
+// Every section answers a question a parent has before they message.
+// Design rules and the reasons behind them: CLAUDE.md and docs/research.md.
+import Base from '../layouts/Base.astro';
+import WaButton from '../components/WaButton.astro';
+import WaIcon from '../components/WaIcon.astro';
+import Avatar from '../components/Avatar.astro';
+import ExamCard from '../components/ExamCard.astro';
+import { site, prices, results, resultsNote, subjects, testimonials } from '../data/site';
+
+const fmt = (n: number) => n.toLocaleString('en-GB');
+const minPrice = Math.min(...prices.tiers.map((t) => t.perHour));
+const heroGrades = results.filter((r) => r.short);
+
+const steps = [
+  ['Message me on WhatsApp', 'Tell me your child’s year group, subject and exam board. I reply the same day.'],
+  ['Free 20-minute call', 'With you and your child, on video. I find out where the marks are going.'],
+  ['A written study plan', 'Within 24 hours. Topics in order, worked back from the exam date, weakest first.'],
+  ['Weekly lessons', 'Paid as a monthly block. An update after every lesson, a short report every month.'],
+];
+
+const lesson = [
+  { min: 10, label: 'Their questions', detail: 'Whatever came up at school that week.' },
+  { min: 15, label: 'Recall quiz', detail: 'Earlier topics, so they stay learned.' },
+  { min: 25, label: 'New or weak topic', detail: 'Taught, then straight onto real exam questions.' },
+  { min: 7, label: 'Marked like the exam', detail: 'One answer marked against the official mark scheme.' },
+  { min: 3, label: 'Homework', detail: 'Short and targeted. Checked next lesson.' },
+];
+let acc = 0;
+const lessonMarks = lesson.map((l) => { const start = acc; acc += l.min; return { ...l, start }; });
+
+const faqs = [
+  {
+    q: 'How do online lessons work?',
+    a: 'We meet on Zoom or Google Meet and work on a shared online whiteboard. I write with a drawing tablet, and your child does most of the writing, because that is what they will have to do in the exam. They need a laptop or tablet with a camera.',
+  },
+  {
+    q: 'What times are lessons?',
+    a: 'After school and at weekends, UAE time. I study in Germany, which is 3 hours behind the UAE (2 hours in the UAE summer), so your evenings are my afternoons. When I’m in Dubai, in-person lessons are possible too.',
+  },
+  {
+    q: 'Which exam boards do you teach?',
+    a: 'Mainly Edexcel and AQA, at GCSE, IGCSE, A-level and IAL. I take on Cambridge (CAIE), OCR and other boards case by case: before the first lesson I read the specification and recent mark schemes. I only ever use your child’s own board’s papers.',
+  },
+  {
+    q: 'Can you guarantee a grade?',
+    a: 'No, and I’d be wary of anyone who does. What I can promise is a clear plan, focused lessons, an honest update after every lesson and a report every month, so you always know where things stand.',
+  },
+  {
+    q: 'Can you help with the Computer Science NEA?',
+    a: 'Yes. I got full marks on my own A-level NEA. I help students learn to code, explain the concepts their project needs and give feedback on their approach. The work stays your child’s own, within exam board (JCQ) rules: I don’t write code or report sections for them.',
+  },
+  {
+    q: 'How does payment work?',
+    a: 'Lessons are paid in monthly blocks of 4 or 8, in advance, by card payment link or bank transfer. You get an invoice for every block. Single lessons are possible at AED 20 more per lesson, paid before the lesson.',
+  },
+  {
+    q: 'What if we need to cancel a lesson?',
+    a: 'Give at least 24 hours’ notice and we move it. Lessons cancelled with less notice are charged. Unused lessons from a block roll over for one month.',
+  },
+  {
+    q: 'Do you teach students outside the UAE?',
+    a: 'Yes. Lessons are online, so families in the UK and elsewhere are welcome. Ask me for prices in your currency.',
+  },
+  {
+    q: 'What happens to my child’s information?',
+    a: 'I only need your child’s first name, year group and exam board. I keep progress notes only with your consent, and delete them 12 months after lessons stop. The privacy notice has the details.',
+  },
+];
+---
+
+<Base>
+  <!-- Header: a name, not a logo tile. No menu: one page, one action. -->
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+      <a href="/" class="leading-tight">
+        <span class="font-serif text-xl font-semibold">Aqmer</span>
+        <span class="ml-1.5 text-sm text-muted">Maths and Physics tutor</span>
+      </a>
+      <a
+        href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(site.whatsappMessage)}`}
+        data-wa
+        data-msg={site.whatsappMessage}
+        target="_blank"
+        rel="noopener"
+        class="hidden items-center gap-2 text-sm font-semibold text-action underline-offset-4 hover:underline md:inline-flex"
+      >
+        <WaIcon class="h-5 w-5" /> WhatsApp me
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: grades, offer and the button all fit on the first phone screen. -->
+    <section class="mx-auto max-w-5xl px-5 pb-12 pt-8 md:grid md:grid-cols-[1.2fr_1fr] md:items-center md:gap-14 md:pb-20 md:pt-16">
+      <div>
+        <p class="text-sm text-muted">Online tutoring for GCSE, IGCSE, A-level and IAL</p>
+        <h1 class="mt-3 font-serif text-[2.15rem] font-semibold leading-[1.1] tracking-tight md:text-[3.25rem]">
+          Maths and Physics tutoring from a recent A* student
+        </h1>
+
+        <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[1.05rem] font-medium" aria-label="My A-level results">
+          {heroGrades.map((g) => (
+            <li class="whitespace-nowrap"><span class="mr-1.5 font-hand text-[1.6rem] leading-none text-pen">A*</span>{g.short}</li>
+          ))}
+        </ul>
+
+        <p class="mt-4 leading-relaxed text-muted md:text-lg">
+          I sat these exams recently, so I know where students lose marks. I teach your child to answer the way
+          examiners award marks, for their own exam board.
+        </p>
+
+        <div class="mt-6" id="hero-cta">
+          <WaButton label="Book a free consultation" sub="Opens WhatsApp" full class="md:w-auto md:pr-8" />
+          <p class="mt-3 text-sm text-muted">20 minutes, no obligation. You get a written study plan within 24 hours.</p>
+        </div>
+
+        <p class="mt-6 border-t border-line pt-4 text-sm leading-relaxed text-ink">
+          From AED {minPrice} an hour. Lessons after school and at weekends, UAE time.
+          A WhatsApp update after every lesson.
+        </p>
+
+        {site.mohrePermit && (
+          <p class="mt-3 text-sm text-muted">UAE MoHRE private tutor work permit no. {site.mohrePermit}</p>
+        )}
+      </div>
+
+      <div class="mt-12 md:mt-0">
+        <ExamCard />
+      </div>
+    </section>
+
+    <!-- Results: laid out like a results statement, the most checkable proof there is. -->
+    <section class="border-t border-line bg-sheet">
+      <div class="mx-auto max-w-5xl px-5 py-12 md:grid md:grid-cols-[1fr_1.6fr] md:gap-14 md:py-16">
+        <div>
+          <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">My results</h2>
+          <p class="mt-3 text-muted">
+            King’s School Al Barsha, Dubai. I was also a certified peer tutor and mentor there, helping younger students with Maths and Physics.
+          </p>
+        </div>
+        <div class="mt-6 md:mt-1">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="border-b-2 border-ink text-xs uppercase tracking-wider text-muted">
+                <th scope="col" class="py-2 pr-3 font-semibold">Qualification</th>
+                <th scope="col" class="hidden py-2 pr-3 font-semibold sm:table-cell">Board</th>
+                <th scope="col" class="py-2 text-right font-semibold">Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              {results.map((r) => (
+                <tr class="border-b border-line align-top">
+                  <td class="py-3 pr-3">
+                    <span class="font-medium">{r.qual}</span>
+                    {r.board && <span class="block text-sm text-muted sm:hidden">{r.board}</span>}
+                    {r.note && <span class="block text-sm text-muted">{r.note}</span>}
+                  </td>
+                  <td class="hidden py-3 pr-3 text-muted sm:table-cell">{r.board}</td>
+                  <td class="py-3 text-right font-serif text-xl font-semibold tabular-nums">{r.grade}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {resultsNote && <p class="mt-3 text-sm text-muted">{resultsNote}</p>}
+        </div>
+      </div>
+    </section>
+
+    <!-- Who it's for: lets the right parent recognise their child. Plain list, no cards. -->
+    <section class="mx-auto max-w-5xl px-5 py-12 md:py-16">
+      <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">Who I teach</h2>
+      <p class="mt-3 max-w-2xl text-muted">Year 10 to 13 students on the British curriculum. Most of them fall into one of these groups.</p>
+      <dl class="mt-8 grid gap-x-12 md:grid-cols-2">
+        {[
+          ['They understand it in class but lose marks in tests', 'Usually method marks, units or exam wording. These are often the quickest marks to win back.'],
+          ['They’re stuck at a grade', 'For example a 5 who needs a 7 at GCSE, or a B who needs an A at A-level.'],
+          ['They’re aiming for an A* and want it secured', 'The hardest questions, exam technique and timing.'],
+          ['They’re doing the Computer Science NEA', 'Learning to code, the concepts their project needs, and honest feedback on their approach.'],
+        ].map(([t, d]) => (
+          <div class="border-t border-line py-4">
+            <dt class="font-semibold">{t}</dt>
+            <dd class="mt-1 text-muted">{d}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- How it works: answers "what happens after I message?" -->
+    <section class="border-t border-line bg-sheet">
+      <div class="mx-auto max-w-5xl px-5 py-12 md:py-16">
+        <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">How it works</h2>
+        <ol class="mt-8 grid gap-6 md:grid-cols-4 md:gap-8">
+          {steps.map(([t, d], i) => (
+            <li class="grid grid-cols-[2.25rem_1fr] gap-x-3 md:block">
+              <span class="font-serif text-3xl font-semibold leading-none text-muted md:block md:text-4xl">{i + 1}</span>
+              <div>
+                <p class="font-semibold md:mt-3">{t}</p>
+                <p class="mt-1 text-muted">{d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Inside a lesson: shows a method, not "homework help". Drawn as a timeline ruler. -->
+    <section class="mx-auto max-w-5xl px-5 py-12 md:py-16">
+      <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">What happens in an hour</h2>
+      <p class="mt-3 max-w-2xl text-muted">Every lesson has the same shape, so the time goes on what will move the grade.</p>
+
+      <!-- Desktop: proportional ruler -->
+      <div class="mt-8 hidden md:block" aria-hidden="true">
+        <div class="relative flex h-10 border-y border-ink">
+          {lessonMarks.map((l, i) => (
+            <div class:list={['flex items-center px-2 text-sm font-medium', i > 0 && 'border-l border-ink', l.label === 'Marked like the exam' && 'bg-red-50 text-pen']} style={`width:${(l.min / 60) * 100}%`}>
+              {l.min}′
+            </div>
+          ))}
+        </div>
+        <div class="relative mt-1 h-5 text-xs text-muted tabular-nums">
+          {[...lessonMarks.map((l) => l.start), 60].map((m) => (
+            <span class="absolute -translate-x-1/2" style={`left:${(m / 60) * 100}%`}>{m}</span>
+          ))}
+        </div>
+      </div>
+
+      <ol class="mt-6 grid gap-0 md:mt-6 md:grid-cols-5 md:gap-6">
+        {lessonMarks.map((l) => (
+          <li class="grid grid-cols-[4.5rem_1fr] gap-x-3 border-t border-line py-3 md:block md:border-t-0 md:py-0">
+            <span class="font-serif text-lg font-semibold tabular-nums md:hidden">{l.min} min</span>
+            <div>
+              <p class:list={['font-semibold', l.label === 'Marked like the exam' && 'text-pen']}>{l.label}</p>
+              <p class="mt-0.5 text-sm text-muted">{l.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Parent updates: shown, not told. -->
+    <section class="border-t border-line bg-sheet">
+      <div class="mx-auto max-w-5xl px-5 py-12 md:grid md:grid-cols-2 md:items-center md:gap-14 md:py-16">
+        <div>
+          <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">You’ll know how every lesson went</h2>
+          <p class="mt-3 text-muted">
+            After each lesson I send you a short WhatsApp message: what we covered, how your child did and what the homework is.
+            Once a month you get a one-page report with progress on each topic and past-paper scores.
+          </p>
+        </div>
+        <figure class="mt-8 md:mt-0">
+          <div class="rounded-md bg-[#efeae2] p-4">
+            <div class="ml-auto max-w-[19rem] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-[0.95rem] leading-snug text-ink">
+              <p>Today: moments (AQA Physics). Good on taking moments about a pivot. Lost marks on units in two answers, so we went over that.</p>
+              <p class="mt-1">Homework: 6 exam questions for Thursday.</p>
+              <p class="mt-1 text-right text-[0.7rem] text-slate-600">18:02</p>
+            </div>
+          </div>
+          <figcaption class="mt-2 text-sm text-muted">An example of the update you’d get.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Subjects and boards: parents look for their exact board. -->
+    <section class="mx-auto max-w-5xl px-5 py-12 md:py-16">
+      <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">Subjects and exam boards</h2>
+      <p class="mt-3 max-w-2xl text-muted">I only use your child’s own board’s past papers and mark schemes.</p>
+      <table class="mt-8 w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b-2 border-ink text-xs uppercase tracking-wider text-muted">
+            <th scope="col" class="py-2 pr-3 font-semibold">Subject</th>
+            <th scope="col" class="py-2 pr-3 font-semibold">Levels</th>
+            <th scope="col" class="hidden py-2 font-semibold sm:table-cell">Boards</th>
+          </tr>
+        </thead>
+        <tbody>
+          {subjects.map((s) => (
+            <tr class="border-b border-line align-top">
+              <td class="py-3 pr-3 font-semibold">{s.subject}</td>
+              <td class="py-3 pr-3">
+                {s.levels}
+                <span class="block text-sm text-muted sm:hidden">{s.boards}</span>
+              </td>
+              <td class="hidden py-3 text-muted sm:table-cell">{s.boards}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Prices: shown openly, with block totals worked out. -->
+    <section class="border-t border-line bg-sheet" id="prices">
+      <div class="mx-auto max-w-5xl px-5 py-12 md:py-16">
+        <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">Prices</h2>
+        <p class="mt-3 max-w-2xl text-muted">60-minute online lessons, paid as a monthly block. No registration fee, no contract beyond the month.</p>
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          {prices.tiers.map((t) => (
+            <div class="flex flex-col rounded-md border border-ink/15 bg-paper p-6">
+              <p class="font-semibold">{t.level} <span class="font-normal text-muted">({t.note})</span></p>
+              <p class="mt-2">
+                <span class="font-serif text-4xl font-semibold">AED {t.perHour}</span>
+                <span class="text-muted"> an hour</span>
+              </p>
+              <table class="mt-4 w-full text-sm">
+                <tbody>
+                  {prices.blocks.map((b) => (
+                    <tr class="border-b border-line">
+                      <td class="py-1.5">{b} lessons a month</td>
+                      <td class="py-1.5 text-right font-semibold tabular-nums">AED {fmt(b * t.perHour)}</td>
+                    </tr>
+                  ))}
+                  <tr class="text-muted">
+                    <td class="py-1.5">Single lesson, pay as you go</td>
+                    <td class="py-1.5 text-right tabular-nums">AED {t.perHour + prices.payAsYouGoSurcharge}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="mt-5">
+                <WaButton
+                  size="md"
+                  full
+                  label={`Ask about ${t.level}`}
+                  message={`Hi Aqmer, I'd like to book a free consultation for ${t.level} lessons. My child is in Year __, studying __ (exam board: __).`}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
+          The first step is always the free 20-minute consultation and written plan. If you’d rather start straight away,
+          the first full lesson is half price. 24 hours’ notice to cancel or move a lesson; unused block lessons roll over for a month.
+          Pay by card link or bank transfer, with an invoice for every block.
+        </p>
+      </div>
+    </section>
+
+    <!-- About: the real person behind the page. -->
+    <section class="mx-auto max-w-5xl px-5 py-12 md:py-16">
+      <div class:list={[site.photo && 'md:grid md:grid-cols-[auto_1fr] md:gap-12']}>
+        <Avatar class="mb-6 h-40 w-40 md:mb-0 md:h-52 md:w-52" />
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">About me</h2>
+          <div class="mt-4 space-y-4 leading-relaxed text-muted">
+            <p>
+              I’m Aqmer. I went to King’s School Al Barsha in Dubai, and I’m now studying Electrical Engineering
+              at Hochschule Karlsruhe in Germany.
+            </p>
+            <p>
+              I sat GCSE and A-level Maths, Further Maths and Physics only recently, so the current specifications
+              and the questions that catch students out are still fresh. At King’s I tutored and mentored younger
+              students, and I hold a peer tutoring certificate from the school.
+            </p>
+            <p>
+              I teach online, after school and at weekends UAE time, and in person when I’m back in Dubai.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials: the section only appears once real ones are added in site.ts. -->
+    {testimonials.length > 0 && (
+      <section class="border-t border-line bg-sheet">
+        <div class="mx-auto max-w-5xl px-5 py-12 md:py-16">
+          <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">What families say</h2>
+          <div class="mt-8 grid gap-8 md:grid-cols-2">
+            {testimonials.map((t) => (
+              <figure class="border-l-2 border-pen pl-5">
+                <blockquote class="font-serif text-lg leading-relaxed">“{t.quote}”</blockquote>
+                <figcaption class="mt-3 text-sm">
+                  <span class="font-semibold">{t.name}</span>
+                  <span class="text-muted">, {t.role}</span>
+                  {t.detail && <span class="block text-muted">{t.detail}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- FAQ: objections answered without adding page length. -->
+    <section class="border-t border-line">
+      <div class="mx-auto max-w-3xl px-5 py-12 md:py-16">
+        <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">Questions parents ask</h2>
+        <div class="mt-6 border-b border-line">
+          {faqs.map((f) => (
+            <details class="border-t border-line">
+              <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-semibold">
+                {f.q}
+                <span class="chev font-serif text-2xl font-normal leading-none text-muted transition-transform" aria-hidden="true">+</span>
+              </summary>
+              <p class="pb-5 leading-relaxed text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing ask -->
+    <section class="border-t border-line bg-sheet" id="final-cta">
+      <div class="mx-auto max-w-3xl px-5 py-14 md:py-20">
+        <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">Find out where the marks are going</h2>
+        <p class="mt-3 text-muted">
+          Book the free 20-minute consultation. You’ll get a written study plan within 24 hours, whether or not you go ahead.
+        </p>
+        <div class="mt-6">
+          <WaButton label="Message me on WhatsApp" />
+        </div>
+        <p class="mt-4 text-sm text-muted">
+          Not on WhatsApp? Email <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="mx-auto max-w-5xl px-5 py-8 text-sm text-muted">
+      <p>
+        <span class="font-serif font-semibold text-ink">Aqmer</span>, Maths and Physics tutor.
+        Former student of King’s School Al Barsha; not affiliated with the school.
+      </p>
+      {site.profiles.length > 0 && (
+        <p class="mt-2">
+          Also on {site.profiles.map((p, i) => (<>{i > 0 && ', '}<a class="underline" href={p.url} rel="noopener">{p.label}</a></>))}.
+        </p>
+      )}
+      <p class="mt-3 flex gap-5">
+        <a class="underline" href="/impressum">Impressum</a>
+        <a class="underline" href="/privacy">Privacy</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile action bar, in the thumb zone. -->
+  <div
+    id="sticky-cta"
+    class="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-200 md:hidden"
+  >
+    <WaButton label="Book a free consultation" size="md" full />
+  </div>
+
+  <script is:inline>
+    // 1) Lead-source tracking without cookies or analytics.
+    //    Share links like https://yourdomain.com/?src=lagoons and every
+    //    WhatsApp message from that visit ends with "(ref: lagoons)".
+    (function () {
+      var src = null;
+      try {
+        var p = new URLSearchParams(location.search);
+        src = p.get('src') || p.get('utm_source');
+        if (src) sessionStorage.setItem('src', src);
+        else src = sessionStorage.getItem('src');
+      } catch (e) {}
+      if (src) {
+        src = String(src).replace(/[^\w-]/g, '').slice(0, 30);
+        if (src) {
+          document.querySelectorAll('a[data-wa]').forEach(function (a) {
+            var msg = a.getAttribute('data-msg') + ' (ref: ' + src + ')';
+            a.href = a.href.split('?')[0] + '?text=' + encodeURIComponent(msg);
+          });
+        }
+      }
+
+      // 2) Hide the sticky bar while another WhatsApp button is on screen,
+      //    so the parent never sees two identical buttons at once.
+      var bar = document.getElementById('sticky-cta');
+      if (!bar || !('IntersectionObserver' in window)) return;
+      bar.style.transform = 'translateY(110%)';
+      var visible = new Set();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target);
+        });
+        bar.style.transform = visible.size ? 'translateY(110%)' : '';
+      });
+      ['hero-cta', 'final-cta', 'prices'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    })();
+  </script>
+</Base>
