@@ -7,11 +7,10 @@ import WaButton from '../components/WaButton.astro';
 import WaIcon from '../components/WaIcon.astro';
 import Avatar from '../components/Avatar.astro';
 import ExamCard from '../components/ExamCard.astro';
-import { site, prices, results, resultsNote, subjects, boards, otherSubjects, testimonials } from '../data/site';
+import { site, prices, results, resultsNote, heroGrades, subjects, boards, otherSubjects, testimonials } from '../data/site';
 
 const fmt = (n: number) => n.toLocaleString('en-GB');
 const minPrice = Math.min(...prices.tiers.map((t) => t.perHour));
-const heroGrades = results.filter((r) => r.short);
 
 const steps = [
   ['Message me on WhatsApp', 'Tell me your child’s year group, subject and exam board. I reply the same day.'],
@@ -100,15 +99,20 @@ const faqs = [
           Maths and Physics tutoring from a recent A* student
         </h1>
 
-        <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[1.05rem] font-medium" aria-label="My A-level results">
+        <div class="mt-5 space-y-1.5" aria-label="My A-level and GCSE results">
           {heroGrades.map((g) => (
-            <li class="whitespace-nowrap"><span class="mr-1.5 font-hand text-[1.6rem] leading-none text-pen">A*</span>{g.short}</li>
+            <p class="flex flex-wrap items-baseline gap-x-3.5 gap-y-0.5 text-[1.05rem] font-medium">
+              <span class="text-sm font-normal text-muted">{g.level}</span>
+              {g.items.map(([mark, subject]) => (
+                <span class="whitespace-nowrap"><span class="mr-1 font-hand text-[1.55rem] leading-none text-pen">{mark}</span>{subject}</span>
+              ))}
+            </p>
           ))}
-        </ul>
+        </div>
 
         <p class="mt-4 leading-relaxed text-muted md:text-lg">
-          I sat these exams recently, so I know where students lose marks. I teach your child to answer the way
-          examiners award marks, for their own exam board.
+          I sat GCSEs and A-levels recently, so I know where marks get lost. I explain each topic step by step,
+          then teach your child to answer the way examiners award marks.
         </p>
 
         <div class="mt-6" id="hero-cta">
@@ -171,12 +175,14 @@ const faqs = [
     <!-- Who it's for: lets the right parent recognise their child. Plain list, no cards. -->
     <section class="mx-auto max-w-5xl px-5 py-12 md:py-16">
       <h2 class="font-serif text-[1.75rem] font-semibold leading-tight md:text-4xl">Who I teach</h2>
-      <p class="mt-3 max-w-2xl text-muted">Year 10 to 13 students on the British curriculum. Most of them fall into one of these groups.</p>
+      <p class="mt-3 max-w-2xl text-muted">GCSE and A-level students, Year 10 to 13, on the British curriculum. Lessons are built for students in any of these situations.</p>
       <dl class="mt-8 grid gap-x-12 md:grid-cols-2">
         {[
+          ['Maths or Physics doesn’t come easily to them', 'I explain each idea in small steps, with worked examples, and check it has made sense before we move on. No question is too basic to ask.'],
           ['They understand it in class but lose marks in tests', 'Usually method marks, units or exam wording. These are often the quickest marks to win back.'],
-          ['They’re stuck at a grade', 'For example a 5 who needs a 7 at GCSE, or a B who needs an A at A-level.'],
-          ['They’re aiming for an A* and want it secured', 'The hardest questions, exam technique and timing.'],
+          ['They’re stuck at a grade', 'For example a 4 who needs a 6 at GCSE, or a B who needs an A at A-level.'],
+          ['They’re aiming for the top grade', 'A 9 at GCSE or an A* at A-level: the hardest questions, exam technique and timing.'],
+          ['Mocks or final exams are coming up', 'A revision plan worked back from the exam date, weakest topics first, with past papers from their own board.'],
           ['They’re doing the Computer Science NEA', 'Learning to code, the concepts their project needs, and honest feedback on their approach.'],
         ].map(([t, d]) => (
           <div class="border-t border-line py-4">
@@ -252,7 +258,7 @@ const faqs = [
         <figure class="mt-8 md:mt-0">
           <div class="rounded-md bg-[#efeae2] p-4">
             <div class="ml-auto max-w-[19rem] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 text-[0.95rem] leading-snug text-ink">
-              <p>Today: moments (AQA Physics). Good on taking moments about a pivot. Lost marks on units in two answers, so we went over that.</p>
+              <p>Today: moments (GCSE Physics, AQA). Good on taking moments about a pivot. Lost marks on units in two answers, so we went over that.</p>
               <p class="mt-1">Homework: 6 exam questions for Thursday.</p>
               <p class="mt-1 text-right text-[0.7rem] text-slate-600">18:02</p>
             </div>
@@ -354,6 +360,14 @@ const faqs = [
               I teach online, after school and at weekends UAE time, and in person when I’m back in Dubai.
             </p>
           </div>
+          {site.linkedin && (
+            <p class="mt-5">
+              <a class="inline-flex min-h-12 items-center gap-2 font-semibold text-ink underline underline-offset-4" href={site.linkedin} target="_blank" rel="noopener">
+                <svg class="h-5 w-5 text-[#0a66c2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                My LinkedIn profile
+              </a>
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -407,8 +421,8 @@ const faqs = [
         <div class="mt-6">
           <WaButton label="Message me on WhatsApp" />
         </div>
-        <p class="mt-4 text-sm text-muted">
-          Not on WhatsApp? Email <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="mt-4 text-muted">
+          Or call me on <a class="font-semibold text-ink underline underline-offset-4" href={`tel:+${site.whatsappNumber}`}>{site.phoneDisplay}</a>{site.email && (<>, or email <a class="underline" href={`mailto:${site.email}`}>{site.email}</a></>)}.
         </p>
       </div>
     </section>
@@ -419,6 +433,11 @@ const faqs = [
       <p>
         <span class="font-serif font-semibold text-ink">Aqmer</span>, Maths and Physics tutor.
         Former student of King’s School Al Barsha; not affiliated with the school.
+      </p>
+      <p class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+        <a class="underline" href={`tel:+${site.whatsappNumber}`}>{site.phoneDisplay}</a>
+        {site.email && <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>}
+        {site.linkedin && <a class="underline" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
       </p>
       {site.profiles.length > 0 && (
         <p class="mt-2">

@@ -17,12 +17,16 @@ export const site = {
   previewTitle: 'A* Maths & Physics tutor · GCSE, IGCSE, A-level & IAL',
   previewDescription: 'Online lessons from AED 150/hour. Free 20-min consultation and written study plan.',
 
-  // TODO: replace with the real WhatsApp Business number.
-  // International format, digits only, no "+" or spaces (e.g. 971501234567).
-  whatsappNumber: '000000000000',
+  // WhatsApp number: international format, digits only, no "+" or spaces.
+  whatsappNumber: '971567635358',
+  // The same number as people read it. Shown at the bottom of the page as a tel: link.
+  phoneDisplay: '+971 56 763 5358',
 
-  // TODO: optional. Shown as a secondary contact for UK / Superprof visitors.
-  email: 'hello@example.com',
+  // LinkedIn: lets parents check you're a real person outside this site.
+  linkedin: 'https://www.linkedin.com/in/aqmeraamir/',
+
+  // TODO: optional email, shown next to the phone number. Leave '' to hide it.
+  email: '',
 
   // TODO: a real, recent, friendly head-and-shoulders photo (square, ~600px,
   // saved as public/aqmer.jpg). Leave empty to show an "A" monogram instead.
@@ -66,15 +70,22 @@ export const prices = {
 };
 
 // Real exam results only. Never add anything that isn't on a certificate.
-// `short` is used in the hero line; the table shows the full row.
+// The full results table. The hero shows a short version (heroGrades below).
 export const results = [
-  { qual: 'A level Mathematics', board: 'Pearson Edexcel', grade: 'A*', short: 'Maths' },
-  { qual: 'A level Further Mathematics', board: 'Pearson Edexcel', grade: 'A*', short: 'Further Maths' },
-  { qual: 'A level Physics', board: 'AQA', grade: 'A*', short: 'Physics' },
-  { qual: 'A level Computer Science', board: 'AQA', grade: 'A*', short: 'Computer Science', note: 'Full marks on the NEA' },
+  { qual: 'A level Mathematics', board: 'Pearson Edexcel', grade: 'A*' },
+  { qual: 'A level Further Mathematics', board: 'Pearson Edexcel', grade: 'A*' },
+  { qual: 'A level Physics', board: 'AQA', grade: 'A*' },
+  { qual: 'A level Computer Science', board: 'AQA', grade: 'A*', note: 'Full marks on the NEA' },
   { qual: 'Extended Project (EPQ)', board: '', grade: 'A*' },
   { qual: 'GCSEs', board: '', grade: '999999998', note: 'Maths, Double Science, English Language, English Literature, Computer Science, Business, French' },
   { qual: 'SAT Math', board: 'College Board', grade: '800/800', note: '1510 overall' },
+];
+
+// Hero line: red-pen grades, one row per level. GCSE sits beside A-level
+// so GCSE parents see themselves on the first screen too.
+export const heroGrades = [
+  { level: 'A-level', items: [['A*', 'Maths'], ['A*', 'Further Maths'], ['A*', 'Physics'], ['A*', 'Computer Science']] },
+  { level: 'GCSE', items: [['9', 'Maths'], ['9-9', 'Double Science']] },
 ];
 
 // Shown under the results table. Keep it only if you can actually show the
@@ -122,6 +133,6 @@ export const testimonials: {
 export const legal = {
   fullName: 'Aqmer [SURNAME]',
   addressLines: ['[Street and number]', '[Postcode] Karlsruhe', 'Germany'],
-  phone: '[+49 …]',
+  phone: '+971 56 763 5358',
   email: 'hello@example.com',
 };
