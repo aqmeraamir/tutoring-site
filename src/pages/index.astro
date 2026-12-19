@@ -103,8 +103,10 @@ const faqs = [
           {heroGrades.map((g) => (
             <p class="flex flex-wrap items-baseline gap-x-3.5 gap-y-0.5 text-[1.05rem] font-medium">
               <span class="text-sm font-normal text-muted">{g.level}</span>
-              {g.items.map(([mark, subject]) => (
-                <span class="whitespace-nowrap"><span class="mr-1 font-hand text-[1.55rem] leading-none text-pen">{mark}</span>{subject}</span>
+              {g.items.map(([mark, subject, spoken]) => (
+                <span class="whitespace-nowrap">
+                  <span class:list={['font-hand text-[1.55rem] leading-none text-pen', subject && 'mr-1']} aria-hidden={spoken ? 'true' : undefined}>{mark}</span>{subject}{spoken && <span class="sr-only">{spoken}</span>}
+                </span>
               ))}
             </p>
           ))}

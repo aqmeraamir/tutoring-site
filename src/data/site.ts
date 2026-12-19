@@ -82,10 +82,12 @@ export const results = [
 ];
 
 // Hero line: red-pen grades, one row per level. GCSE sits beside A-level
-// so GCSE parents see themselves on the first screen too.
+// so GCSE parents see themselves on the first screen too. The GCSE row is
+// just the grade string (Aqmer's choice: subject labels looked messy).
+// Optional third value: what a screen reader says instead of the digits.
 export const heroGrades = [
   { level: 'A-level', items: [['A*', 'Maths'], ['A*', 'Further Maths'], ['A*', 'Physics'], ['A*', 'Computer Science']] },
-  { level: 'GCSE', items: [['9', 'Maths'], ['9-9', 'Double Science']] },
+  { level: 'GCSE', items: [['999999998', '', 'eight grade 9s and one grade 8']] },
 ];
 
 // Shown under the results table. Keep it only if you can actually show the
