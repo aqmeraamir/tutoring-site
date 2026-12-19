@@ -77,7 +77,7 @@ export const results = [
   { qual: 'A level Physics', board: 'AQA', grade: 'A*' },
   { qual: 'A level Computer Science', board: 'AQA', grade: 'A*', note: 'Full marks on the NEA' },
   { qual: 'Extended Project (EPQ)', board: '', grade: 'A*' },
-  { qual: 'GCSEs', board: '', grade: '999999998', note: 'Maths, Double Science, English Language, English Literature, Computer Science, Business, French' },
+  { qual: 'GCSEs', board: '', grade: '999999998', note: 'Maths, Double Award Science, English, Computer Science, Business and more' },
   { qual: 'SAT Math', board: 'College Board', grade: '800/800', note: '1510 overall' },
 ];
 
