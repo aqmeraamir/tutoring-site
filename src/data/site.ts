@@ -73,7 +73,7 @@ export const results = [
   { qual: 'A level Physics', board: 'AQA', grade: 'A*', short: 'Physics' },
   { qual: 'A level Computer Science', board: 'AQA', grade: 'A*', short: 'Computer Science', note: 'Full marks on the NEA' },
   { qual: 'Extended Project (EPQ)', board: '', grade: 'A*' },
-  { qual: 'GCSEs (9 grades)', board: '', grade: '9s', note: 'Every grade a 9 except English Literature (8)' },
+  { qual: 'GCSEs', board: '', grade: '999999998', note: 'Maths, Double Science, English Language, English Literature, Computer Science, Business, French' },
   { qual: 'SAT Math', board: 'College Board', grade: '800/800', note: '1510 overall' },
 ];
 
@@ -81,32 +81,21 @@ export const results = [
 // certificates when a parent asks (it's a strong trust signal if true).
 export const resultsNote = 'Certificates available to see on request.';
 
+// Exam boards are listed once for every subject (parents only need to see
+// their own board named). Keep "other boards on request" in the line.
+export const boards = 'AQA, Edexcel, OCR and Cambridge (CAIE). Other boards on request.';
+
 export const subjects = [
-  {
-    subject: 'Maths',
-    levels: 'GCSE, IGCSE, A-level, IAL',
-    boards: 'Edexcel, AQA. Others on request.',
-    lead: true,
-  },
-  {
-    subject: 'Physics',
-    levels: 'GCSE, IGCSE, A-level, IAL',
-    boards: 'AQA, Edexcel. Others on request.',
-    lead: true,
-  },
-  {
-    subject: 'Further Maths',
-    levels: 'A-level, IAL',
-    boards: 'Edexcel. Others on request.',
-    lead: false,
-  },
-  {
-    subject: 'Computer Science',
-    levels: 'GCSE, A-level (including the NEA)',
-    boards: 'AQA. Others on request.',
-    lead: false,
-  },
+  { subject: 'Maths', levels: 'GCSE, IGCSE, A-level, IAL' },
+  { subject: 'Further Maths', levels: 'GCSE, IGCSE, A-level, IAL' },
+  { subject: 'Physics', levels: 'GCSE, IGCSE, A-level, IAL' },
+  { subject: 'Computer Science', levels: 'GCSE, IGCSE, A-level (including the NEA)' },
+  { subject: 'Chemistry', levels: 'GCSE, IGCSE' },
+  { subject: 'Biology', levels: 'GCSE, IGCSE' },
 ];
+
+// Shown under the subjects table.
+export const otherSubjects = 'Other subjects on request.';
 
 // ─────────────────────────────────────────────────────────────
 // TESTIMONIALS

@@ -42,6 +42,8 @@ Before adding anything, ask: does this make a parent more likely to message? If 
 - A-levels: A* Maths (Edexcel), A* Further Maths (Edexcel), A* Physics (AQA), A* Computer Science (AQA, full-marks NEA), A* EPQ. GCSEs all 9s except an 8 in English Literature. SAT 1510 (Math 800).
 - King's School Al Barsha graduate, certified peer tutor/mentor there. Not affiliated with the school: never imply otherwise.
 - Electrical Engineering student, Hochschule Karlsruhe, Germany.
+- Subjects: Maths, Further Maths and Physics (GCSE, IGCSE, A-level, IAL), Computer Science (GCSE, IGCSE, A-level incl. NEA), Chemistry and Biology (GCSE, IGCSE). Other subjects on request. Maths and Physics stay the headline.
+- Boards: AQA, Edexcel, OCR and Cambridge (CAIE), other boards on request. Don't say on the site that Aqmer reads up on a board before lessons; just list the boards.
 - Prices: AED 150/hour GCSE/IGCSE, AED 180/hour A-level/IAL, blocks of 4 or 8; pay-as-you-go +AED 20. Free 20-min consultation + written plan within 24h; half-price first lesson as the alternative. 24h cancellation; block lessons roll over one month.
 - Never promise grades. Never claim a permit or qualification not yet held.
 
