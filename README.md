@@ -25,9 +25,9 @@ Almost everything is in **`src/data/site.ts`**: WhatsApp number, prices, results
 
 1. **German permission first.** Don't advertise or take paid lessons until the Ausländerbehörde has approved self-employment on your permit.
 2. **WhatsApp number:** set `whatsappNumber` in `src/data/site.ts` (digits only, e.g. `971501234567`). Use a WhatsApp Business account so you can set a greeting and away message.
-3. **Photo:** add a real, recent head-and-shoulders photo as `public/aqmer.jpg` (square, about 600×600, under 150 KB) and set `photo: '/aqmer.jpg'`. Plain background, friendly, no sunglasses. This is the single biggest trust improvement left.
-4. **Email:** set `email` (both in `site` and `legal`).
-5. **Impressum:** fill in `legal` (full name, address, phone). German law (§ 5 DDG) requires a real address where you can be reached; a PO box isn't allowed. If you don't want your home address public, look into a business address service that meets the rules before going live.
+3. **Photo:** done (`public/aqmer.webp`, 480×480, ~10 KB). To replace it, export a square head-and-shoulders photo at 480×480 as WebP and keep the same name.
+4. **Email:** done (`email` in both `site` and `legal`).
+5. **Impressum:** done (`legal`: full name, address, phone). German law (§ 5 DDG) requires a real address where you can be reached; a PO box isn't allowed. If you don't want your home address public, look into a business address service that meets the rules before going live.
 6. **Privacy notice:** `src/pages/privacy.astro` is a plain-English starting point, not legal advice. Check it with a generator such as [e-recht24](https://www.e-recht24.de) or [datenschutz-generator.de](https://datenschutz-generator.de).
 7. **"Certificates available to see on request":** keep it only if you can show them. Otherwise set `resultsNote: ''`.
 8. **Domain:** set `site` in `astro.config.mjs` and the sitemap line in `public/robots.txt` to your real domain, so the WhatsApp preview image works.
