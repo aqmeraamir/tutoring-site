@@ -25,14 +25,13 @@ export const site = {
   // LinkedIn: lets parents check you're a real person outside this site.
   linkedin: 'https://www.linkedin.com/in/aqmeraamir/',
 
-  // TODO: optional email, shown next to the phone number. Leave '' to hide it.
-  email: '',
+  // Email, shown next to the phone number. Leave '' to hide it.
+  email: 'aqmertutoring@gmail.com',
 
-  // TODO: a real, recent, friendly head-and-shoulders photo (square, ~600px,
-  // saved as public/aqmer.jpg). Leave empty to show an "A" monogram instead.
-  // A real face next to the offer is one of the best-supported trust signals
-  // (see CLAUDE.md, rule 9). No stock photos, ever.
-  photo: '',
+  // A real, recent head-and-shoulders photo (square, 480px WebP, ~10 KB).
+  // Leave empty to show nothing. A real face next to the offer is one of the
+  // best-supported trust signals (see CLAUDE.md, rule 9). No stock photos, ever.
+  photo: '/aqmer.webp',
 
   // TODO: once the MoHRE private tutor work permit is issued, put its number
   // here. A badge then appears under the hero. Leave empty until then:
@@ -130,11 +129,11 @@ export const testimonials: {
   detail?: string;
 }[] = [];
 
-// TODO: fill these in before going live (German law, § 5 DDG).
-// See README → "Before going live".
+// Impressum and privacy notice details (German law, § 5 DDG).
+// Must be a real address where you can be reached; a PO box isn't allowed.
 export const legal = {
-  fullName: 'Aqmer [SURNAME]',
-  addressLines: ['[Street and number]', '[Postcode] Karlsruhe', 'Germany'],
+  fullName: 'Muhammad Aqmer Aamir',
+  addressLines: ['Sophienstraße 29', '76133 Karlsruhe', 'Germany'],
   phone: '+971 56 763 5358',
-  email: 'hello@example.com',
+  email: 'aqmertutoring@gmail.com',
 };
